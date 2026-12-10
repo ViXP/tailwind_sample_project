@@ -1,0 +1,17 @@
+{
+  "name": "tailwind_example_project",
+  "version": "1.0.0",
+  "description": "Tailwind course project",
+  "license": "ISC",
+  "author": "Cyril ViXP",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "css:watch": "npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch",
+    "css:build": "npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

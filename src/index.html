@@ -1,0 +1,379 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="output.css" rel="stylesheet">
+  <title>Σband - Official website</title>
+  <script defer src="assets/fontawesome/fontawesome.min.js"></script>
+  <script defer src="assets/fontawesome/solid.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      document.querySelectorAll("*[data-menu-toggle]").forEach(function(element) {
+        element.addEventListener("click", function(e) {
+          e.preventDefault();
+
+          if (e.target == e.currentTarget) {
+            e.currentTarget.classList.toggle("open");
+            return;
+          }
+
+          e.currentTarget.childNodes.forEach(function(element) {
+            if (element == e.target) {
+              e.currentTarget.classList.toggle("open");
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll("[data-carousel]").forEach(function(carousel) {
+        const prevBtn = carousel.parentNode.querySelector("[data-carousel-previous]");
+        const nextBtn = carousel.parentNode.querySelector("[data-carousel-next]");
+
+        nextBtn.addEventListener("click", function(event) {
+          event.preventDefault();
+
+          const itemWidth = carousel.getElementsByTagName("div")[0].clientWidth;
+
+          carousel.scrollBy(itemWidth, 0);
+        });
+
+        prevBtn.addEventListener("click", function(event) {
+          event.preventDefault();
+
+          const itemWidth = carousel.getElementsByTagName("div")[0].clientWidth;
+
+          carousel.scrollBy(-itemWidth, 0);
+        });
+      });
+
+      document.getElementById("mode-toggle").addEventListener("click", function(event) {
+        event.preventDefault();
+        document.body.classList.toggle("dark");
+      })
+    });
+  </script>
+</head>
+<body>
+  <header class="sticky top-0 bg-linear-to-r from-red-500 to-mist-500 flex items-stretch z-10">
+    <div class="m-2 flex items-center gap-1">
+      <picture>
+        <img src="assets/images/logo_sm.svg" width="50" />
+      </picture>
+      <span class="text-2xl font-bold text-zinc-200">
+        <span class="text-zinc-300">Σ</span>band
+      </span>
+    </div>
+    <nav class="md:hidden flex flex-1 items-center justify-end">
+      <button class="p-2 cursor-pointer group peer" data-menu-toggle>
+        <div class="relative top-0 bg-zinc-200 rounded-full w-8 h-1 m-1 group-hover:bg-cyan-200  group-open:rotate-45 group-open:top-2 rotate-0 transition-all ease-in-out"></div>
+        <div class=" bg-zinc-200 rounded-full w-8 h-1 m-1 group-hover:bg-cyan-200 group-open:opacity-0 opacity-100 transition-all ease-in-out"></div>
+        <div class="relative top-0 bg-zinc-200 rounded-full w-8 h-1 m-1 group-hover:bg-cyan-200 group-open:-rotate-45 group-open:-top-2  rotate-0 transition-all ease-in-out"></div>
+      </button>
+      <div class="absolute hidden peer-open:flex flex-col bg-linear-to-r from-red-500 to-mist-500 w-full left-0 top-full gap-1 items-stretch text-zinc-200 rounded-b-md">
+        <div class="menu-item p-4 justify-center font-bold">
+          <span>Home</span>
+        </div>
+        <div class="menu-item p-4 justify-center peer" data-menu-toggle>
+          <span>Members</span>
+        </div>
+        <div class="hidden peer-open:flex menu-item py-1 justify-center font-normal">
+          <span>Rhythm guitar</span>
+        </div>
+        <div class="hidden peer-open:flex menu-item py-1 pb-2 justify-center font-normal">
+          <span>Solo guitar</span>
+        </div>
+        <div class="hidden peer-open:flex menu-item py-1 justify-center font-normal">
+          <span>Bass guitar</span>
+        </div>
+        <div class="hidden peer-open:flex menu-item py-1 pb-2 justify-center font-normal">
+          <span>Percussion</span>
+        </div>
+        <div class="hidden peer-open:flex menu-item py-1 pb-2 justify-center font-normal">
+          <span>Synths</span>
+        </div>
+        <div class="hidden peer-open:flex menu-item py-1 pb-2 justify-center font-normal">
+          <span>Vocals</span>
+        </div>
+        <div class="menu-item p-4 justify-center peer" data-menu-toggle>
+          <span>Tickets</span>
+        </div>
+        <div class="hidden peer-open:flex menu-item py-1 justify-center font-normal">
+          <span>Single show ticket</span>
+        </div>
+        <div class="hidden peer-open:flex menu-item py-1 pb-2 justify-center font-normal">
+          <span>7 shows ticket</span>
+        </div>
+        <div class="menu-item p-4 justify-center">
+          <span>Support</span>
+        </div>
+      </div>
+    </nav>
+    <nav class="md:flex hidden flex-1 gap-1 items-center justify-end text-zinc-200">
+      <div class="menu-item">
+        <span>Home</span>
+      </div>
+      <div class="menu-item group">
+        <span>Members</span>
+        <div class="group-hover:flex hidden absolute top-full right-0 bg-mist-500 text-zinc-200 rounded-b-md flex-col flex-nowrap items-stretch whitespace-nowrap">
+          <div class="menu-item p-2 grow justify-end">
+            <span class="inline-block">Rhythm guitar</span>
+          </div>
+          <div class="menu-item p-2 grow justify-end">
+            <span class="inline-block">Solo guitar</span>
+          </div>
+          <div class="menu-item p-2 grow justify-end">
+            <span class="inline-block">Bass guitar</span>
+          </div>
+          <div class="menu-item p-2 grow justify-end">
+            <span class="inline-block">Percussion</span>
+          </div>
+          <div class="menu-item p-2 grow justify-end">
+            <span class="inline-block">Synths</span>
+          </div>
+          <div class="menu-item p-2 grow justify-end">
+            <span class="inline-block">Vocals</span>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item group">
+        <span>Tickets</span>
+        <div class="group-hover:flex hidden absolute top-full right-0 bg-mist-500 text-zinc-200 rounded-b-md flex-col flex-nowrap items-stretch whitespace-nowrap">
+          <div class="menu-item p-2 grow justify-end">
+            <span class="inline-block">Single show ticket</span>
+          </div>
+          <div class="menu-item p-2 grow justify-end">
+            <span class="inline-block">7 shows ticket</span>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <span>Support</span>
+      </div>
+    </nav>
+    <button id="mode-toggle" class="fixed top-24 right-0 inline-block cursor-pointer rounded-l-xl bg-zinc-700 dark:bg-zinc-300 text-zinc-300 dark:text-zinc-700 text-3xl p-2 transition-colors">
+      <span class="dark:hidden"><i class="fa-solid fa-moon"></i></span>
+      <span class="hidden dark:inline-block"><i class="fa-solid fa-sun"></i></span>
+    </button>
+  </header>
+  <main class="bg-zinc-100 dark:bg-zinc-900 transition-colors">
+    <section style="background-image: url(assets/images/stage.jpg)"
+    class="flex flex-col justify-center items-center h-[calc(100vh-200px)] min-h-100 bg-center bg-cover bg-fixed gap-2">
+      <div class="flex flex-col bg-white/30 rounded-xl p-4 backdrop-blur-sm text-center items-center">
+        <div class="relative">
+          <picture>
+            <img src="assets/images/logo.svg" class="h-[30vh]" />
+          </picture>
+          <div class="flex items-center justify-center absolute top-0 left-0 w-full h-full gap-[2%]">
+            <div class="bg-[#FF6B2B] h-[18%] w-[1.5%] rounded-full animate-wavey"></div>
+            <div class="bg-[#F59E0B] h-[20%] w-[1.5%] rounded-full animate-wavey animation-delay-100"></div>
+            <div class="bg-[#FFFFFF] h-[24%] w-[1.5%] rounded-full animate-wavey animation-delay-200"></div>
+            <div class="bg-[#FFFFFF] h-[22%] w-[1.5%] rounded-full animate-wavey animation-delay-300"></div>
+            <div class="bg-[#38BDF8] h-[20%] w-[1.5%] rounded-full animate-wavey animation-delay-400"></div>
+            <div class="bg-[#38BDF8] h-[18%] w-[1.5%] rounded-full animate-wavey animation-delay-500"></div>
+          </div>
+        </div>
+        <span class="font-bold text-4xl text-zinc-600">
+          <span class="text-zinc-950">Σ</span>band
+        </span>
+      </div>
+      <form class="font-bold mt-3 text-sm text-zinc-200">
+        <span>Keep me updated with news and promotions:</span>
+        <div class="mt-3 flex gap-2">
+          <input type="email" placeholder="Your email..." class="flex-1 bg-white/30 rounded-xs p-2 backdrop-blur-sm placeholder-zinc-950 caret-zinc-200 border border-zinc-600 outline-zinc-200 focus:outline transition-colors hover:bg-white/50" />
+          <button type="submit" class="cursor-pointer rounded-xs bg-red-500 hover:bg-mist-500 text-zinc-200 py-2 px-4 font-bold text-sm">Subscribe</button>
+        </div>
+      </form>
+    </section>
+
+    <article class="container mx-auto my-20 px-4">
+      <h2 class="text-transparent bg-linear-to-r from-mist-500 via-red-500 to-red-400 bg-clip-text">Hail to the metal!</h2>
+      <p>
+        <strong>Σband</strong> (pronounced "sigmaband") is a Romanian melodic power metal band known for high-octane anthems, twin-guitar harmonies, and symphonic storytelling inspired by mythology and epic fantasy. Their theatrical sound combines soaring, operatic vocals with neoclassical technicality and massive, stadium-ready choruses.
+      </p>
+
+      <section class="flex gap-0">
+        <div class="flex flex-col items-center justify-center">
+          <button data-carousel-previous class="font-bold text-3xl hover:text-zinc-400 cursor-pointer p-2">
+            <span class="fas fa-angle-left"></span>
+          </button>
+        </div>
+        <div data-carousel class="flex-1 mt-4 flex w-full gap-4 pb-2 snap-x overflow-x-auto scroll-smooth">
+          <div class="min-w-[80%] md:min-w-[40%]">
+            <div style="background-image: url(assets/images/member1.jpg)" class="h-80 w-full snap-center rounded-xl bg-cover bg-center shadow-md shadow-zinc-950/20"></div>
+            <h4 class="mt-2">Vlad "Lad" Voicu</h4>
+            <p>
+              Lead Vocals, since September 14, 2016 (Co-founder)
+            </p>
+          </div>
+
+          <div class="min-w-[80%] md:min-w-[40%]">
+            <div style="background-image: url(assets/images/member2.jpg)" class="h-80 w-full snap-center rounded-xl bg-cover bg-center shadow-md shadow-zinc-950/20"></div>
+            <h4 class="mt-2">Călin Drăgan</h4>
+            <p>
+              Lead Electric Guitarist, since September 14, 2016 (Co-founder)
+            </p>
+          </div>
+
+          <div class="min-w-[80%] md:min-w-[40%]">
+            <div style="background-image: url(assets/images/member3.jpg)" class="h-80 w-full snap-center rounded-xl bg-cover bg-center shadow-md shadow-zinc-950/20"></div>
+            <h4 class="mt-2">Darius Vasile</h4>
+            <p>
+              Rhythm Guitarist, since June 22, 2021
+            </p>
+          </div>
+
+          <div class="min-w-[80%] md:min-w-[40%]">
+            <div style="background-image: url(assets/images/member4.jpg)" class="h-80 w-full snap-center rounded-xl bg-cover bg-center shadow-md shadow-zinc-950/20"></div>
+            <h4 class="mt-2">Bogdan Lupu</h4>
+            <p>
+              Bass Guitarist, since March 3, 2017
+            </p>
+          </div>
+
+          <div class="min-w-[80%] md:min-w-[40%]">
+            <div style="background-image: url(assets/images/member5.jpg)" class="h-80 w-full snap-center rounded-xl bg-cover bg-center shadow-md shadow-zinc-950/20"></div>
+            <h4 class="mt-2">Alexandru Stoica</h4>
+            <p>
+              Synthesizer, since April 8, 2023
+            </p>
+          </div>
+
+          <div class="min-w-[80%] md:min-w-[40%]">
+            <div style="background-image: url(assets/images/member6.jpg)" class="h-80 w-full snap-center rounded-xl bg-cover bg-center shadow-md shadow-zinc-950/20"></div>
+            <h4 class="mt-2">Tudor Rusu</h4>
+            <p>
+              Drummer, since November 19, 2018
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-col items-center justify-center">
+          <button data-carousel-next class="font-bold text-3xl hover:text-zinc-400 cursor-pointer p-2">
+            <span class="fas fa-angle-right"></span>
+          </button>
+        </div>
+      </section>
+    </article>
+
+    <article class="container mx-auto my-20 px-4">
+      <h2>The Four Watches of the Solstice</h2>
+      <p>The show in 4 Acts</p>
+      <section class="mt-5 bg-zinc-700 text-zinc-200 px-2 relative rounded-md">
+        <div class="absolute top-0 left-1/2 w-4 -ml-2 h-full rounded-xl bg-linear-to-b from-mist-500 via-cyan-950 to-red-200">
+        </div>
+        <div class="sticky size-4 left-[calc(50%-8px)] top-1/2">
+          <div class="relative size-full">
+            <div class="absolute top-0 left-0 size-full rounded-full bg-red-400 opacity-50 animate-ping"></div>
+            <div class="absolute top-0 left-0 size-full rounded-full bg-red-400"></div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-x-8 pb-8">
+          <div><h4 class="p-2 text-zinc-200 bg-zinc-900 rounded-lg my-4 text-right">Act I. Amurg (Dusk)</h4></div>
+          <div></div>
+          <div>
+            <p class="text-xs text-right">
+              <strong>The Gathering Shadow</strong> LED show synced to Alexandru Stoica’s dark synth pulses. Deep violet and blood-red lighting with heavy low-lying fog.
+            </p>
+          </div>
+          <div class="font-bold">
+            <ol class="list-decimal list-inside">
+              <li>Shadow of the Citadel
+              <li>The Iron Bell
+              <li>Beneath the Raven's Wing
+              <li>Curse of Blood
+            </ol>
+          </div>
+          <div><h4 class="p-2 text-zinc-200 bg-zinc-900 rounded-lg my-4 text-right">Act II. Noapte (Night)</h4></div>
+          <div></div>
+          <div>
+            <p class="text-xs text-right">
+              Acoustic ballads segment with <strong>Monastic Candlelight Ritual</strong> on the stage (Nocturne Theatre, Bucharest).
+            </p>
+          </div>
+          <div class="font-bold">
+            <ol class="list-decimal list-inside">
+              <li>Tear of the Moon
+              <li>The Sword in the Stone
+              <li>Teardrops of the Night (I Hear You)
+              <li>Song for the Fallen
+              <li>Crescent Heart
+              <li>Călin's Guitar Solo
+            </ol>
+          </div>
+          <div><h4 class="p-2 text-zinc-200 bg-zinc-900 rounded-lg my-4 text-right">Act III. Zori (Dawn)</h4></div>
+          <div></div>
+          <div>
+            <p class="text-xs text-right">
+              Nocturne Theatre stage play, the choreography by Dan Beany. Light show.
+            </p>
+          </div>
+          <div class="font-bold">
+            <ol class="list-decimal list-inside">
+              <li>The First Light
+              <li>Wraiths of Daybreak
+              <li>A Dignity of Kings
+              <li>Sacred Bonfire
+              <li>Tudor's Drums Solo
+            </ol>
+          </div>
+          <div><h4 class="p-2 text-zinc-200 bg-zinc-900 rounded-lg my-4 text-right">Act IV. Zi (Day)</h4></div>
+          <div></div>
+          <div>
+            <p class="text-xs text-right">
+              Full Pyro & Crowd Immersion. Pyrotechnic flames, and spark fountains. Singing with fans, guitar duels.
+            </p>
+          </div>
+          <div class="font-bold">
+            <ol class="list-decimal list-inside">
+              <li>Fury of the Sun
+              <li>Unconquered
+              <li>Heart of Fire
+              <li>Eternal Glory (Encore)
+              <li>Surprise Song #1
+              <li>Surprise Song #2
+            </ol>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <article class="container mx-auto mt-20 px-4 pb-20 @container">
+      <h2>Tour tickets</h2>
+      <table class="mt-5 table w-full border-zinc-700 border-collapse border-2">
+        <thead class="font-bold text-s bg-zinc-400">
+          <tr>
+            <th class="w-full">Ticket type</th>
+            <th>Price</th>
+            <th class="@max-xl:hidden"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Single show</td>
+            <td class="text-center">
+              50$
+              <button class="cursor-pointer rounded-xs bg-red-500 hover:bg-mist-500 text-zinc-200 py-2 px-4 font-bold text-sm text-nowrap hidden @max-xl:block m-2">BUY NOW</button>
+            </td>
+            <td class="text-center @max-xl:hidden">
+              <button class="cursor-pointer rounded-xs bg-red-500 hover:bg-mist-500 text-zinc-200 py-2 px-4 font-bold text-sm text-nowrap">BUY NOW</button>
+            </td>
+          </tr>
+          <tr>
+            <td>7 shows ticket</td>
+            <td class="text-center">
+              300$
+              <button class="cursor-pointer rounded-xs bg-red-500 hover:bg-mist-500 text-zinc-200 py-2 px-4 font-bold text-sm text-nowrap hidden @max-xl:block m-2">BUY NOW</button>
+            </td>
+            <td class="text-center @max-xl:hidden">
+              <button class="cursor-pointer rounded-xs bg-red-500 hover:bg-mist-500 text-zinc-200 py-2 px-4 font-bold text-sm text-nowrap">BUY NOW</button>
+            </td>
+          </tr>
+        </tbody>
+        <caption class="caption-bottom p-3 text-xs">
+          * Act fast, the discount prices may change!
+        </caption>
+      </table>
+    </article>
+  </main>
+</body>
+</html>

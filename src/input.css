@@ -1,0 +1,72 @@
+@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap");
+@import "tailwindcss" source(none);
+@source "index.html";
+
+@theme {
+  --font-quicksand: "Quicksand", sans-serif;
+  --animate-wavey: wavey 1s linear infinite;
+
+  @keyframes wavey {
+    0%,
+    100% {
+      transform: scaleY(0.5);
+    }
+
+    50% {
+      transform: scaleY(1);
+    }
+  }
+}
+
+@layer base {
+  body {
+    font-family: var(--font-quicksand);
+    font-optical-sizing: auto;
+    font-style: normal;
+    @apply text-zinc-950 dark:text-zinc-200;
+  }
+
+  h1 {
+    @apply text-6xl pb-4 font-bold;
+  }
+
+  h2 {
+    @apply text-4xl pb-4 font-bold;
+  }
+
+  h3 {
+    @apply text-3xl pb-4 font-bold;
+  }
+
+  h4 {
+    @apply text-2xl pb-4 font-bold;
+  }
+
+  p {
+    @apply text-xl;
+  }
+
+  th,
+  td {
+    @apply border-zinc-700 border-2 p-1;
+  }
+}
+
+@layer components {
+  .menu-item {
+    @apply flex items-center relative px-2 h-full cursor-pointer font-bold hover:text-cyan-200 hover:bg-white/20 transition-colors ease-in-out;
+  }
+}
+
+@utility animation-delay-* {
+  animation-delay: calc(--value(integer) * 1ms);
+  animation-delay: --value([*]);
+}
+
+@custom-variant open {
+  &:is(.open, [open], :popover-open, :open) {
+    @slot;
+  }
+}
+
+@custom-variant dark (&:where(.dark, .dark *));

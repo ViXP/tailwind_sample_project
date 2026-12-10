@@ -1,0 +1,4 @@
+node_modules
+.global-tool-versions
+.DS_Store
+*/**/.DS_Store
